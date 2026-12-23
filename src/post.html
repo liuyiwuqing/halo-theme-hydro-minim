@@ -49,7 +49,8 @@
       data-post-enable-reading-progress=${enableReadingProgress},
       data-post-enable-lightbox=${enablePostLightbox},
       data-post-favorited-label=${postConfig?.action_favorited_label ?: '已收藏'},
-      data-post-upvote-error-text=${postConfig?.upvote_error_text ?: '点赞失败，请稍后再试'}
+      data-post-upvote-error-text=${postConfig?.upvote_error_text ?: '点赞失败，请稍后再试'},
+      data-resource-reference=${#halo.matchVersion('>=2.28.0') ? _resourceReference : ''}
     "
   >
     <header

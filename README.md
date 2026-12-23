@@ -31,7 +31,7 @@ pnpm run build
 `pnpm run build` 会生成可安装主题包：
 
 ```text
-dist/halo-theme-hydro-minim-1.0.0.zip
+dist/halo-theme-hydro-minim-1.0.1.zip
 ```
 
 ## 自动化流程

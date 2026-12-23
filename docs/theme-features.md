@@ -178,9 +178,9 @@ Steam 页面支持最近游玩数量、游戏库分页数量、游戏外链和�
 ## 技术特性
 
 - Halo 主题标识：`halo-theme-hydro-minim`
-- 当前版本：`1.0.0`
-- 兼容目标：Halo `>=2.25.0`
+- 当前版本：`1.0.1`
+- 兼容目标：Halo `>=2.28.0`
 - 构建方式：Vite + `@halo-dev/vite-plugin-halo-theme`
 - 运行时：Thymeleaf + TypeScript + CSS
 - 动效能力：GSAP、ScrollTrigger、Lenis
-- 构建包输出：`dist/halo-theme-hydro-minim-1.0.0.zip`
+- 构建包输出：`dist/halo-theme-hydro-minim-1.0.1.zip`
