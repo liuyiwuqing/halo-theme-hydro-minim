@@ -11,6 +11,7 @@
       showPagePublishTime=${pageConfig == null or pageConfig.show_publish_time != false},
       enablePageComment=${pageConfig == null or pageConfig.enable_comment != false}
     "
+    th:attr="data-resource-reference=${#halo.matchVersion('>=2.28.0') ? _resourceReference : ''}"
   >
     <header
       class="hydro-content-cover"

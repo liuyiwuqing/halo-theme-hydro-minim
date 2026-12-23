@@ -6,7 +6,7 @@ Accepted
 
 ## Context
 
-Hydro-Minim targets Halo 2.25 and later. Halo supports generated image thumbnails from 2.19, and Halo 2.22 can automatically add responsive image attributes, but the theme still should not rely on platform-generated attributes as the only loading strategy for every image-heavy surface. We decided that image-heavy theme surfaces should use a progressive image shell and Halo's thumbnail ladder first, while avoiding a mandatory external image proxy or CDN layer.
+Hydro-Minim targets Halo 2.28 and later. Halo supports generated image thumbnails from 2.19, and Halo 2.22 can automatically add responsive image attributes, but the theme still should not rely on platform-generated attributes as the only loading strategy for every image-heavy surface. We decided that image-heavy theme surfaces should use a progressive image shell and Halo's thumbnail ladder first, while avoiding a mandatory external image proxy or CDN layer.
 
 ## Considered Options
 

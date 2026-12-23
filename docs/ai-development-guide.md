@@ -34,14 +34,14 @@
 
 开发时优先从本主题已有实现往外扩展，别一上来就开新坑。常用入口如下：
 
-| 目标     | 首选入口                                                                  |
-| -------- | ------------------------------------------------------------------------- |
-| 页面结构 | `src/*.html`、`src/modules/`、`src/partials/layout.html`                  |
-| 数据接入 | 当前页面模板中的 Thymeleaf 表达式、Finder 调用和空值兜底                  |
-| 全局交互 | `src/assets/main.ts`、`src/assets/hydro-notice.ts`                        |
-| 视觉系统 | `src/assets/styles/main.css`、`PRODUCT.md`、`docs/theme-features.md`      |
-| 设置项   | `settings.yaml`、`docs/adr/0005-operator-minded-theme-setting-domains.md` |
-| 领域决策 | `CONTEXT.md`、`docs/adr/`                                                 |
+| 目标     | 首选入口                                                                    |
+| -------- | --------------------------------------------------------------------------- |
+| 页面结构 | `src/*.html`、`src/modules/`、`src/partials/layout.html`、`src/layout.html` |
+| 数据接入 | 当前页面模板中的 Thymeleaf 表达式、Finder 调用和空值兜底                    |
+| 全局交互 | `src/assets/main.ts`、`src/assets/hydro-notice.ts`                          |
+| 视觉系统 | `src/assets/styles/main.css`、`PRODUCT.md`、`docs/theme-features.md`        |
+| 设置项   | `settings.yaml`、`docs/adr/0005-operator-minded-theme-setting-domains.md`   |
+| 领域决策 | `CONTEXT.md`、`docs/adr/`                                                   |
 
 ## 常见开发路线
 
@@ -90,7 +90,7 @@ window.HydroNotice?.clear("plugin-action-status");
 ### 新增页面或插件适配
 
 1. 先查 `theme.yaml` 是否需要声明 custom template。
-2. 优先复用 `src/partials/layout.html`、`src/modules/header.html`、`src/modules/footer.html`。
+2. 优先复用 `src/partials/layout.html`、`src/modules/header.html`、`src/modules/footer.html`；插件前台页面复用主题外壳时走 `src/layout.html` 的 `html(head, content)` 页面布局契约。
 3. 数据接入先查本主题已有页面模板、`CONTEXT.md` 和相关 ADR，再按 Halo Finder/API 约束补齐。
 4. 插件页优先复用本主题的空状态、安装提示、渐进图片和全局提示框模式。
 5. 不把插件适配写成另一套视觉系统。

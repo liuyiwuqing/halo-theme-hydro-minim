@@ -11,6 +11,7 @@
       authorInitial=${#strings.isEmpty(author.spec.displayName) ? 'H' : #strings.substring(author.spec.displayName, 0, 1)},
       firstPost=${posts.total gt 0 ? posts.items[0] : null}
     "
+    th:attr="data-resource-reference=${#halo.matchVersion('>=2.28.0') ? _resourceReference : ''}"
   >
     <div class="hydro-author-shell">
       <section class="hydro-author-spotlight" aria-labelledby="hydro-author-title">

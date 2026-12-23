@@ -8,7 +8,10 @@
     th:replace="~{modules/list-hero}"
   />
 
-  <section class="hydro-list-section hydro-taxonomy-detail-page">
+  <section
+    class="hydro-list-section hydro-taxonomy-detail-page"
+    th:attr="data-resource-reference=${#halo.matchVersion('>=2.28.0') ? _resourceReference : ''}"
+  >
     <div class="hydro-container">
       <div class="hydro-list-grid hydro-taxonomy-detail-grid" th:if="${posts.total gt 0}">
         <th:block th:each="post,stat : ${posts.items}">

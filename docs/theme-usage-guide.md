@@ -8,7 +8,7 @@
 
 ### 兼容版本
 
-Hydro-Minim 要求 Halo `>=2.25.0`。
+Hydro-Minim 要求 Halo `>=2.28.0`。
 
 ### 构建主题包
 
@@ -23,7 +23,7 @@ pnpm run build
 构建成功后会生成：
 
 ```text
-dist/halo-theme-hydro-minim-1.0.0.zip
+dist/halo-theme-hydro-minim-1.0.1.zip
 ```
 
 在 Halo Console 上传并启用该主题包即可。
@@ -48,7 +48,7 @@ dist/halo-theme-hydro-minim-1.0.0.zip
 
 - 顶部品牌展示：选择 Header 左侧展示 Logo 或站点名称。
 - 方形标识：用于滚动后的胶囊菜单和移动端菜单。
-- 深色方形标识：用于深色模式；留空时回退到浅色方形标识。
+- 深色方形标识：用于深色模式；留空时优先回退到 Halo 2.28+ 的站点深色 Logo（`site.darkLogo`），再回退到浅色方形标识。
 - 长方形 Logo：用于顶部菜单未收缩时的品牌区。
 - 深色长方形 Logo：用于深色模式顶部菜单；留空时使用主题内置深色 Logo。
 - Logo 替代文本：用于无障碍文本和图片 alt。
@@ -770,7 +770,7 @@ notice?.close();
 
 上线前至少检查：
 
-- 主题已启用，Halo 版本满足 `>=2.25.0`。
+- 主题已启用，Halo 版本满足 `>=2.28.0`。
 - 站点标题、URL、favicon、SEO 描述已配置。
 - Header 主菜单已配置；无主菜单时默认导航可用。
 - Logo、默认封面、Hero 封面已替换为真实素材。

@@ -5,7 +5,7 @@
     menu = ${menuFinder.getPrimary()},
     logoMode = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo_display) ? 'logo' : theme.config.identity.brand.logo_display},
     markLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/hydro-minim-mark.svg') : theme.config.identity.brand.logo},
-    darkMarkLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_logo) ? markLogoSrc : theme.config.identity.brand.dark_logo},
+    darkMarkLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_logo) ? ((#halo.matchVersion('>=2.28.0') ? site.darkLogo : null) ?: markLogoSrc) : theme.config.identity.brand.dark_logo},
     navLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.nav_logo) ? #theme.assets('/brand/hydro-minim-lockup.svg') : theme.config.identity.brand.nav_logo},
     darkNavLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_nav_logo) ? #theme.assets('/brand/hydro-minim-lockup-dark.svg') : theme.config.identity.brand.dark_nav_logo},
     logoAlt = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo_alt) ? site.title : theme.config.identity.brand.logo_alt},
@@ -283,7 +283,7 @@
     mobileMenuLabel = ${theme.config.navigation?.header?.mobile_menu_label ?: '菜单'},
     mobileMenuBrand = ${#strings.isEmpty(site.title) ? 'Hydro-Minim' : site.title},
     markLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.logo) ? #theme.assets('/brand/hydro-minim-mark.svg') : theme.config.identity.brand.logo},
-    darkMarkLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_logo) ? markLogoSrc : theme.config.identity.brand.dark_logo},
+    darkMarkLogoSrc = ${theme.config.identity?.brand == null || #strings.isEmpty(theme.config.identity.brand.dark_logo) ? ((#halo.matchVersion('>=2.28.0') ? site.darkLogo : null) ?: markLogoSrc) : theme.config.identity.brand.dark_logo},
     allowColorSwitch = ${theme.config.navigation?.header == null or theme.config.navigation.header.allow_color_switch != false}
   "
 >
