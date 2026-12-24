@@ -494,6 +494,8 @@ function initColorScheme() {
     }, 280);
     window.setTimeout(() => {
       overlay.classList.add("is-leaving");
+      // 颜色过渡已结束，提前解除全 DOM 过渡类，减少无谓的样式重算
+      root.classList.remove("is-theme-colors");
     }, 1000);
     window.setTimeout(() => {
       overlay.remove();
@@ -511,7 +513,7 @@ function initColorScheme() {
     }
 
     isTransitioning = true;
-    root.classList.add("is-theme-transitioning");
+    root.classList.add("is-theme-transitioning", "is-theme-colors");
     const origin = getTransitionOrigin(trigger);
     setTransitionVars(origin);
     runThemeTransition(mode, origin);
@@ -610,6 +612,8 @@ function initNavigation() {
   let wheelVelocity = 0;
   let lastWheelTime = 0;
   let lastWheelSampleTime = 0;
+  let lastAppliedNavProgress = -1;
+  let lastNavStateKey = "";
 
   if (navMode === "pill") {
     nav?.classList.add("is-scrolled");
@@ -739,6 +743,8 @@ function initNavigation() {
 
   function clearNavMorphStyles(): void {
     if (!nav) return;
+    lastNavStateKey = "";
+    lastAppliedNavProgress = -1;
 
     [
       "top",
@@ -822,8 +828,17 @@ function initNavigation() {
     };
   }
 
-  function measureNavSnapshots(): void {
+  let navSnapshotKey = "";
+
+  function measureNavSnapshots(force = false): void {
     if (!nav || !inner) return;
+
+    const key = `${window.innerWidth}x${window.innerHeight}|${window.devicePixelRatio}|${viewportIsMobile() ? 1 : 0}`;
+    if (!force && key === navSnapshotKey && navTopSnapshot && navPillSnapshot) {
+      applyNavProgress(navProgress, false);
+      return;
+    }
+    navSnapshotKey = key;
 
     const targetMode = navProgress >= 1 - NAV_PROGRESS_EPSILON ? "pill" : "top";
     nav.classList.remove("is-nav-morphing");
@@ -833,6 +848,8 @@ function initNavigation() {
     navPillSnapshot = captureNavSnapshot("pill");
 
     nav.classList.toggle("is-scrolled", targetMode === "pill");
+    lastNavStateKey = "";
+    lastAppliedNavProgress = -1;
     applyNavProgress(navProgress, false);
   }
 
@@ -844,8 +861,12 @@ function initNavigation() {
     if (!nav) return;
 
     const progress = clampProgress(rawProgress);
-    navProgress = progress;
     const targetMode: NavMode = progress >= 1 - NAV_PROGRESS_EPSILON ? "pill" : "top";
+    // 状态未变化时跳过整帧的 CSS 变量写入，减少样式失效范围
+    const stateKey = `${progress.toFixed(4)}|${targetMode}|${canMorphNav() ? 1 : 0}`;
+    if (stateKey === lastNavStateKey) return;
+    lastNavStateKey = stateKey;
+    navProgress = progress;
     navMode = targetMode;
 
     if (!canMorphNav()) {
@@ -867,9 +888,12 @@ function initNavigation() {
       nav.style.setProperty("--hydro-nav-logo-duration", "0ms");
       clearNavMorphStyles();
       nav.classList.toggle("is-scrolled", targetMode === "pill");
+      lastAppliedNavProgress = progress;
       return;
     }
 
+    if (lastAppliedNavProgress === progress) return;
+    lastAppliedNavProgress = progress;
     const from = navTopSnapshot;
     const to = navPillSnapshot;
     const top = mix(from.top, to.top, progress);
@@ -1008,21 +1032,21 @@ function initNavigation() {
   window.addEventListener("hydro:scroll", onScroll);
 
   window.addEventListener("resize", () => {
-    measureNavSnapshots();
+    measureNavSnapshots(true);
     syncNav(true);
   });
 
   window.addEventListener(
     "load",
     () => {
-      measureNavSnapshots();
+      measureNavSnapshots(true);
       syncNav(true);
     },
     { once: true },
   );
 
   prefersReducedMotion.addEventListener("change", () => {
-    measureNavSnapshots();
+    measureNavSnapshots(true);
     syncNav(true);
   });
 
@@ -1391,6 +1415,16 @@ function initArticleMediaPrewarm() {
     return;
   }
 
+  // 只预热首屏 + 约 1 屏范围内的图片，避免首屏并发抢占带宽
+  const PREWARM_VIEWPORTS = 2;
+  const imagesInPrewarmRange = () => {
+    const limit = window.innerHeight * PREWARM_VIEWPORTS;
+    return images.filter((image) => {
+      const rect = image.getBoundingClientRect();
+      return rect.top <= limit;
+    });
+  };
+
   let warmed = false;
   const warmImages = () => {
     if (warmed) {
@@ -1398,7 +1432,7 @@ function initArticleMediaPrewarm() {
     }
     warmed = true;
 
-    images.forEach((image) => {
+    imagesInPrewarmRange().forEach((image) => {
       image.loading = "eager";
       image.decoding = "async";
       decodeWhenReady(image);
@@ -3190,9 +3224,12 @@ initPosterDialogs();
 initPostRewardDialog();
 initPostReadingProgress();
 initPostRelatedCards();
-initHydroTagCloud();
-initCommentWidgetSkin();
-initSearchWidgetSkin();
+// 以下交互不参与首屏渲染，延后到主线程空闲时绑定，避免阻塞 LCP/FCP 之后的交互响应
+scheduleIdleWork(() => {
+  initHydroTagCloud();
+  initCommentWidgetSkin();
+  initSearchWidgetSkin();
+}, 400);
 
 function initLinkCards() {
   if (!motionEnabled) {
@@ -4948,13 +4985,15 @@ initLinkCards();
 initLinksPage();
 initMomentActions();
 initMomentsReveal();
-initLightbox();
-initPosterShare();
-initHydroPluginFilters();
-initProductStore();
-initHydroDocTreeLevels();
-initHydroDocsToc();
-initHydroSteamPage();
+scheduleIdleWork(() => {
+  initLightbox();
+  initPosterShare();
+  initHydroPluginFilters();
+  initProductStore();
+  initHydroDocTreeLevels();
+  initHydroDocsToc();
+  initHydroSteamPage();
+}, 400);
 
 function initBackToTop() {
   const btn = document.querySelector<HTMLButtonElement>("[data-hydro-back-to-top]");

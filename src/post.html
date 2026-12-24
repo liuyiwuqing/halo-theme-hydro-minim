@@ -1,6 +1,23 @@
 <include src="layout.html">
   <template name="head">
     <title th:text="|${post.spec.title} - ${site.title}|">文章</title>
+    <th:block
+      th:with="
+        headCoverConfig=${theme.config.content?.post},
+        headShowCover=${headCoverConfig == null or headCoverConfig.show_cover != false},
+        headRawDefaultCover=${theme.config.identity?.defaults?.article_cover_1},
+        headDefaultCover=${#strings.isEmpty(headRawDefaultCover) ? #theme.assets('/images/article-1.jpg') : headRawDefaultCover},
+        headPostCover=${#strings.isEmpty(post.spec.cover) ? headDefaultCover : post.spec.cover}
+      "
+    >
+      <link
+        th:if="${headShowCover and not #strings.isEmpty(headPostCover)}"
+        rel="preload"
+        as="image"
+        th:href="${headPostCover}"
+        fetchpriority="high"
+      />
+    </th:block>
   </template>
 
   <article

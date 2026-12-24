@@ -151,7 +151,9 @@ html.is-theme-transitioning {
   transition: background-color 0.75s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-html.is-theme-transitioning * {
+/* 样式重算降本：仅在颜色过渡窗口内作用于 body.hydro-page 颜色类属性 */
+html.is-theme-colors .hydro-page,
+html.is-theme-colors .hydro-page * {
   transition:
     background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
     color 0.6s cubic-bezier(0.16, 1, 0.3, 1),
@@ -2727,8 +2729,6 @@ body.hydro-auth-page .returntosite-content a:hover {
   padding-top: 5rem;
   overflow: hidden;
   --hydro-hero-media-bleed: 5rem;
-  --hero-mouse-x: 50%;
-  --hero-mouse-y: 50%;
 }
 
 .hydro-hero__image {
@@ -3023,11 +3023,7 @@ body.hydro-auth-page .returntosite-content a:hover {
   inset: 0;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(
-    ellipse at var(--hero-mouse-x) var(--hero-mouse-y),
-    rgb(78 205 196 / 20%),
-    transparent 50%
-  );
+  background: radial-gradient(ellipse at 50% 50%, rgb(78 205 196 / 20%), transparent 50%);
   opacity: 0.7;
 }
 
@@ -12115,6 +12111,7 @@ html[data-hydro-lightbox="false"] .hydro-lightbox {
 }
 
 .hydro-post-hero--cover {
+  /* 高度由 clamp 固定，背景图加载不改变盒子高度，避免 LCP 位移 */
   min-height: clamp(22rem, 56vh, 34rem);
   display: grid;
   align-items: end;
@@ -12123,6 +12120,7 @@ html[data-hydro-lightbox="false"] .hydro-lightbox {
   background-size: cover;
   color: var(--hydro-image-text);
   isolation: isolate;
+  contain: layout paint;
 }
 
 .hydro-post-hero__shade {
