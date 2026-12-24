@@ -7,6 +7,10 @@ function getConnectionSaveData() {
   return connection?.saveData === true;
 }
 
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
+
 function scheduleMediaIdleWork(callback: () => void, timeout = 1200) {
   const idleWindow = window as typeof window & {
     requestIdleCallback?: (handler: () => void, options?: { timeout: number }) => number;
@@ -139,13 +143,29 @@ export function createMediaLoadController(root: ParentNode = document, options: 
       return;
     }
 
-    if (getConnectionSaveData()) {
+    if (getConnectionSaveData() || prefersReducedMotion()) {
       videos.forEach((video) => {
         video.dataset.mediaState = "skipped";
         video.closest<HTMLElement>("[data-progressive-media]")?.setAttribute("data-media-state", "cover");
       });
       return;
     }
+
+    // 保留 poster 占位，等视频能稳定播完一段再淡入，避免首帧后才卡顿
+    const markLoaded = (video: HTMLVideoElement) => {
+      if (video.dataset.mediaState === "loaded" || video.dataset.mediaState === "error") {
+        return;
+      }
+      video.dataset.mediaState = "loaded";
+      video.closest<HTMLElement>("[data-progressive-media]")?.setAttribute("data-media-state", "loaded");
+    };
+
+    const playVideo = (video: HTMLVideoElement) => {
+      const playResult = video.play();
+      if (playResult) {
+        playResult.catch(() => undefined);
+      }
+    };
 
     const activateVideo = (video: HTMLVideoElement) => {
       const src = video.dataset.src;
@@ -154,32 +174,63 @@ export function createMediaLoadController(root: ParentNode = document, options: 
       }
 
       video.dataset.mediaState = "loading";
-      video.preload = "metadata";
+      video.preload = "auto";
       video.src = src;
       video.load();
 
-      const markReady = () => {
-        video.dataset.mediaState = "loaded";
-        video.closest<HTMLElement>("[data-progressive-media]")?.setAttribute("data-media-state", "loaded");
-        const playResult = video.play();
-        if (playResult) {
-          playResult.catch(() => undefined);
-        }
+      const settle = () => {
+        video.removeEventListener("canplaythrough", onCanPlayThrough);
+        video.removeEventListener("error", onError);
+      };
+      const onCanPlayThrough = () => {
+        settle();
+        markLoaded(video);
+        playVideo(video);
+      };
+      const onError = () => {
+        settle();
+        video.dataset.mediaState = "error";
+        video.closest<HTMLElement>("[data-progressive-media]")?.setAttribute("data-media-state", "cover");
       };
 
-      video.addEventListener("loadeddata", markReady, { once: true });
-      video.addEventListener(
-        "error",
-        () => {
-          video.dataset.mediaState = "error";
-          video.closest<HTMLElement>("[data-progressive-media]")?.setAttribute("data-media-state", "cover");
-        },
-        { once: true },
-      );
+      video.addEventListener("canplaythrough", onCanPlayThrough, { once: true });
+      video.addEventListener("error", onError, { once: true });
     };
 
     const warmVideos = () => videos.forEach(activateVideo);
     scheduleMediaIdleWork(warmVideos, 1500);
+
+    // 离开视口暂停解码、回到视口恢复播放（省电并给滚动让出合成资源）
+    const visibleVideos = new Set<HTMLVideoElement>();
+    const syncPlayback = () => {
+      videos.forEach((video) => {
+        if (video.dataset.mediaState !== "loaded") {
+          return;
+        }
+        if (visibleVideos.has(video)) {
+          playVideo(video);
+        } else if (!video.paused) {
+          video.pause();
+        }
+      });
+    };
+    if ("IntersectionObserver" in window) {
+      const playbackObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            const video = entry.target as HTMLVideoElement;
+            if (entry.isIntersecting) {
+              visibleVideos.add(video);
+            } else {
+              visibleVideos.delete(video);
+            }
+          });
+          syncPlayback();
+        },
+        { threshold: 0 },
+      );
+      videos.forEach((video) => playbackObserver.observe(video));
+    }
 
     if (!("IntersectionObserver" in window)) {
       return;

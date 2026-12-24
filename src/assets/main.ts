@@ -1208,7 +1208,7 @@ function initHero() {
     });
   }, hero);
 
-  if (!heroMotionEnabled) {
+  if (!heroMotionEnabled || prefersReducedMotion.matches) {
     window.addEventListener("pagehide", () => ctx.revert(), { once: true });
     return;
   }
@@ -1244,13 +1244,7 @@ function initHero() {
     }
     motionRaf = window.requestAnimationFrame(flushMotion);
   };
-
-  motionTarget?.addEventListener("pointerenter", () => {
-    readMotionRect();
-  });
-  motionTarget?.addEventListener("pointermove", scheduleMotion, { passive: true });
-
-  motionTarget?.addEventListener("pointerleave", () => {
+  const resetMotion = () => {
     motionRect = null;
     if (motionRaf) {
       window.cancelAnimationFrame(motionRaf);
@@ -1259,7 +1253,29 @@ function initHero() {
     heroPointerX = 0;
     heroPointerY = 0;
     updateHeroMediaTransform();
-  });
+  };
+
+  // 移动端关闭鼠标视差，避免视频解码时额外的层合成抖动
+  const compactHeroQuery = window.matchMedia("(max-width: 48rem), (pointer: coarse)");
+  let polarMotionActive = false;
+  const setPolarMotion = (active: boolean) => {
+    if (active === polarMotionActive) {
+      return;
+    }
+    polarMotionActive = active;
+    if (active) {
+      motionTarget?.addEventListener("pointerenter", readMotionRect);
+      motionTarget?.addEventListener("pointermove", scheduleMotion, { passive: true });
+      motionTarget?.addEventListener("pointerleave", resetMotion);
+    } else {
+      resetMotion();
+      motionTarget?.removeEventListener("pointerenter", readMotionRect);
+      motionTarget?.removeEventListener("pointermove", scheduleMotion);
+      motionTarget?.removeEventListener("pointerleave", resetMotion);
+    }
+  };
+  setPolarMotion(!compactHeroQuery.matches);
+  compactHeroQuery.addEventListener?.("change", () => setPolarMotion(!compactHeroQuery.matches));
   window.addEventListener(
     "resize",
     () => {

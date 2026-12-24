@@ -2736,6 +2736,7 @@ body.hydro-auth-page .returntosite-content a:hover {
   height: 45vh;
   min-height: 22rem;
   overflow: hidden;
+  contain: paint;
 }
 
 .hydro-hero__image-inner {
@@ -2886,6 +2887,24 @@ body.hydro-auth-page .returntosite-content a:hover {
   letter-spacing: 0.12em;
   text-transform: uppercase;
   backdrop-filter: blur(10px);
+}
+
+/* 移动端视频播放时减少合成层开销：标签去掉模糊、motion 层不再常驻 will-change */
+@media (max-width: 48rem), (pointer: coarse) {
+  .hydro-hero__label {
+    backdrop-filter: none;
+  }
+
+  .hydro-hero__image-motion {
+    will-change: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hydro-hero__image-inner,
+  .hydro-hero__image-motion {
+    will-change: auto;
+  }
 }
 
 .hydro-hero__content {

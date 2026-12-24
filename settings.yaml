@@ -834,7 +834,7 @@ spec:
               key: home_hero_media_video
               name: video
               label: Hero 视频
-              help: 仅媒体类型选择视频时生效，建议使用体积较小、可循环播放的短视频。
+              help: 仅媒体类型选择视频时生效；建议 720p 或 1080p、30fps、1~2MB 的 H.264 循环短视频，过高的分辨率会导致播放卡顿。
               accepts:
                 - video/*
               value: ""
