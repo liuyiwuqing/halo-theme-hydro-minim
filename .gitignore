@@ -7,3 +7,4 @@ templates
 /.vite-hooks/
 /.codebase-memory/
 /.playwright-mcp/
+/.openidea/
