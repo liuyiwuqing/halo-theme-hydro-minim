@@ -10,6 +10,7 @@ import { initHydroNotice, type HydroNoticeApi } from "./hydro-notice";
 import { initInitialScrollGuard } from "./initial-scroll-guard";
 import { initLenisScrollBoundaries } from "./lenis-scroll-boundaries";
 import { createMediaLoadController } from "./media-loading";
+import { initNewYear2027 } from "./new-year-2027";
 import { createHydroQrSvg, createHydroQrSvgDataUrl } from "./poster-qr";
 import { initProductStore } from "./product-store";
 import {
@@ -38,6 +39,7 @@ const momentUpvoteStorageKey = "halo.upvoted.moment.names";
 const postUpvoteStorageKey = "halo.upvoted.post.names";
 type ColorSchemeMode = "auto" | "dark" | "light";
 type HydroLenis = {
+  isStopped?: boolean;
   animatedScroll?: number;
   resize?: () => void;
   scroll?: number;
@@ -3221,6 +3223,7 @@ initColorScheme();
 initNavigation();
 initLenis();
 initLenisScrollBoundaries();
+initNewYear2027(getHydroLenis);
 initHero();
 initFallbackCoverImages();
 initArticleMediaPrewarm();

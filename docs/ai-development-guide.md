@@ -125,6 +125,13 @@ window.HydroNotice?.clear("plugin-action-status");
 4. 不新增后台设置项、不改 Finder/API 语义；模板只补必要 wrapper、状态容器和可访问结构。
 5. 动效只使用 `transform`、`opacity` 和必要的 `filter`，继续兼容 `prefers-reduced-motion`、深浅色切换、lightbox、Steam 动态渲染、Moment 点赞/评论和友链提交弹窗。
 
+### 2027 年度限定彩蛋
+
+- `src/modules/new-year-2027.html` 提供 Footer 按钮片段和惰性信笺模板。共享 Footer 同时覆盖原生页面与复用主题外壳的页面。
+- `src/assets/new-year-2027.ts` 判断访客本地日期，由 `main.ts` 初始化一次。点击入口后按需加载信笺模块。信笺使用原生 `dialog` 处理焦点隔离与 ESC，单独管理滚动锁。复制、存储和导出反馈使用信笺内的 HydroNotice 区域。
+- `new-year-2027-wish.ts` 管理寄语、80 字限制与版本化浏览器存储。`new-year-2027-card.ts` 在下载时加载，读取纪念卡的颜色变量，用 Canvas 生成 1200 × 1500 PNG。`styles/new-year-2027.css` 负责响应式、配色与动效。
+- 本地调试可运行 `NODE_ENV=development pnpm exec vp build --mode development`，让 Halo 使用本次生成的开发模板。打开含 `?hydro-new-year=2027-01-01` 的页面，替换日期为 `2026-12-31`、`2027-01-07`、`2027-01-08`、`2027-12-31` 或 `2028-01-01` 验证边界。预览跳过浏览器存储。交付前使用 `pnpm run build` 生成生产包，并验证生产包忽略日期参数。
+
 ## 交付检查
 
 至少执行：

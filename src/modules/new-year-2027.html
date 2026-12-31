@@ -1,0 +1,109 @@
+<th:block>
+  <button
+    th:fragment="trigger"
+    type="button"
+    class="hydro-2027-trigger"
+    data-hydro-2027-trigger
+    aria-label="打开 2027 新年信笺：新年第一束光"
+    aria-haspopup="dialog"
+    aria-controls="hydro-2027-letter"
+    hidden
+  >
+    2027 <span aria-hidden="true">✦</span>
+  </button>
+
+  <template th:fragment="letter" data-hydro-2027-template>
+    <dialog
+      class="hydro-2027"
+      id="hydro-2027-letter"
+      aria-labelledby="hydro-2027-title"
+      aria-describedby="hydro-2027-intro"
+    >
+      <div class="hydro-2027__paper" data-lenis-prevent>
+        <div class="hydro-2027__masthead">
+          <span class="hydro-2027__caption" lang="en">Hydro-Minim / New Year Special</span>
+          <form method="dialog">
+            <button class="hydro-2027__close" type="submit" aria-label="关闭新年信笺" autofocus>
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="hydro-2027__hero">
+          <div class="hydro-2027__dawn" aria-hidden="true"><span></span></div>
+          <h2 class="hydro-2027__year" id="hydro-2027-title" aria-label="2027，新年第一束光">2027</h2>
+          <p class="hydro-2027__subtitle" lang="en">A New Beginning.</p>
+          <div class="hydro-2027__intro" id="hydro-2027-intro">
+            <p class="hydro-2027__lead">新的一页，新的光。</p>
+            <p>新的一年，愿你心中有光，笔下有故事。<br />在时间的新页面里，继续记录、探索和热爱。</p>
+          </div>
+        </div>
+
+        <section class="hydro-2027__section" aria-labelledby="hydro-2027-greeting-title">
+          <h3 class="hydro-2027__caption" id="hydro-2027-greeting-title" lang="en">A little wish for you</h3>
+          <div aria-live="polite" aria-atomic="true">
+            <blockquote class="hydro-2027__greeting" data-greeting hidden></blockquote>
+          </div>
+          <div class="hydro-2027__actions">
+            <button class="hydro-2027__button" data-draw type="button">抽取我的 2027 寄语</button>
+            <button class="hydro-2027__text-button" data-copy="greeting" type="button" hidden>复制寄语</button>
+          </div>
+        </section>
+
+        <form class="hydro-2027__section" data-wish-form novalidate>
+          <h3><label for="hydro-2027-wish">写下一句新年愿望</label></h3>
+          <p class="hydro-2027__caption" lang="en">A little wish for your 2027.</p>
+          <p class="hydro-2027__hint" id="hydro-2027-hint">不用很伟大，一件真正期待的小事就很好。</p>
+          <textarea
+            id="hydro-2027-wish"
+            rows="3"
+            placeholder="在这里写下你的 2027 ……"
+            aria-describedby="hydro-2027-hint hydro-2027-count hydro-2027-error"
+            required
+          ></textarea>
+          <div class="hydro-2027__field-meta">
+            <p id="hydro-2027-error" role="alert"></p>
+            <span id="hydro-2027-count" data-count>剩余 80 字</span>
+          </div>
+          <label class="hydro-2027__remember" data-remember-label>
+            <input type="checkbox" data-remember /> 在当前浏览器保存愿望
+          </label>
+          <p class="hydro-2027__hint" data-privacy>你的愿望仅保存在当前浏览器，不会上传到服务器。</p>
+          <div class="hydro-2027__actions">
+            <button class="hydro-2027__button hydro-2027__button--primary" type="submit">生成我的新年纪念卡</button>
+            <button class="hydro-2027__text-button" data-clear type="button" hidden>清空愿望</button>
+          </div>
+        </form>
+
+        <section class="hydro-2027__section" data-result aria-labelledby="hydro-2027-result-title" hidden>
+          <h3 id="hydro-2027-result-title" tabindex="-1">你的 2027 纪念卡</h3>
+          <div class="hydro-2027__card" data-card>
+            <div class="hydro-2027__card-brand hydro-2027__caption" lang="en">
+              <strong>Hydro-Minim</strong><span>New Year Special · 2027</span>
+            </div>
+            <p class="hydro-2027__year" aria-hidden="true">2027</p>
+            <div class="hydro-2027__dawn" aria-hidden="true"><span></span></div>
+            <p class="hydro-2027__card-theme"><span lang="en">A New Beginning.</span><span>新的一页，新的光。</span></p>
+            <dl>
+              <dt class="hydro-2027__caption" lang="en">My wish for 2027</dt>
+              <dd data-card-wish></dd>
+              <dt class="hydro-2027__caption" lang="en">A little message for you</dt>
+              <dd data-card-greeting></dd>
+            </dl>
+            <div class="hydro-2027__card-signoff" lang="en">
+              <p>May 2027 be a beautiful page.</p>
+              <span class="hydro-2027__caption">Hydro-Minim · 2027</span>
+            </div>
+          </div>
+          <div class="hydro-2027__actions">
+            <button class="hydro-2027__button hydro-2027__button--primary" data-download type="button">下载 PNG</button>
+            <button class="hydro-2027__text-button" data-copy="wish" type="button">复制愿望</button>
+            <button class="hydro-2027__text-button" data-copy="card-greeting" type="button">复制寄语</button>
+            <button class="hydro-2027__text-button" data-edit type="button">编辑愿望</button>
+          </div>
+        </section>
+      </div>
+      <div class="hydro-2027__notices" data-notices></div>
+    </dialog>
+  </template>
+</th:block>
