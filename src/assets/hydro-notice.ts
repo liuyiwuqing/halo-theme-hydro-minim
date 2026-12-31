@@ -7,6 +7,7 @@ export type HydroNoticeOptions = {
   variant?: HydroNoticeVariant;
   duration?: number;
   dismissible?: boolean;
+  region?: HTMLElement;
 };
 
 export type HydroNoticeInput = string | HydroNoticeOptions;
@@ -60,6 +61,7 @@ function normalizeNotice(input: HydroNoticeInput, options: HydroNoticeOptions = 
     message: notice.message?.trim() || "",
     variant,
     dismissible: notice.dismissible !== false,
+    region: notice.region,
     duration: typeof notice.duration === "number" ? Math.max(0, notice.duration) : variantDuration[variant],
   };
 }
@@ -139,7 +141,7 @@ function showNotice(input: HydroNoticeInput, options?: HydroNoticeOptions) {
   removeNotice(notice.id);
 
   const element = createNoticeElement(notice);
-  const host = getRegion();
+  const host = notice.region ?? getRegion();
   host.append(element);
 
   const active: ActiveNotice = { id: notice.id, element };

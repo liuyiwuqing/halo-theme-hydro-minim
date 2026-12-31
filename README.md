@@ -21,6 +21,10 @@ pnpm dev
 
 开发源文件在 `src/`，`templates/` 是 Vite/Halo 插件生成的产物，不要手动编辑。
 
+## 2027 元旦特别体验
+
+「新年第一束光」是 Hydro-Minim 的 2027 年度限定彩蛋。访客可从页脚的 `2027` 入口打开信笺，抽取寄语、写下愿望并下载 1200 × 1500 PNG 纪念卡。愿望可选择保存到当前浏览器。
+
 ## 构建与校验
 
 ```bash
@@ -31,7 +35,7 @@ pnpm run build
 `pnpm run build` 会生成可安装主题包：
 
 ```text
-dist/halo-theme-hydro-minim-1.0.1.zip
+dist/halo-theme-hydro-minim-1.0.2.zip
 ```
 
 ## 自动化流程

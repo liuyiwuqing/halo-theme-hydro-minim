@@ -1,0 +1,129 @@
+<th:block>
+  <button
+    th:fragment="trigger"
+    type="button"
+    class="hydro-2027-trigger"
+    data-hydro-2027-trigger
+    aria-label="打开 2027 新年信笺：新年第一束光"
+    aria-haspopup="dialog"
+    aria-controls="hydro-2027-letter"
+    hidden
+  >
+    2027 <span aria-hidden="true">✦</span>
+  </button>
+
+  <div th:fragment="dawn" class="hydro-2027__dawn" aria-hidden="true">
+    <div class="hydro-2027__sky"><span class="hydro-2027__sun"></span></div>
+    <svg viewBox="0 0 400 132" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path
+        class="hydro-2027__rays"
+        d="M121 75l23 1 M134 51l15 6 M149 27l17 17 M173 13l8 19 M200 2v23 M227 13l-8 19 M251 27l-17 17 M266 51l-15 6 M279 75l-23 1"
+      />
+      <path class="hydro-2027__birds" d="M286 40q8 -1 13 5q2 -8 13 -11 M316 55q5 -2 9 2q2 -5 8 -6" />
+      <path class="hydro-2027__glint" d="M93 36q0 7 -6 7q6 0 6 7q0 -7 6 -7q-6 0 -6 -7 M73 62v5 M71 64.5h4" />
+      <path class="hydro-2027__shore" d="M15 100h21 M43 100h314 M364 100h21" />
+      <path
+        class="hydro-2027__water"
+        d="M151 106h16 M174 106h47 M227 106h12 M176 112h14 M196 112h31 M185 118h23 M214 118h5 M195 124h11"
+      />
+    </svg>
+  </div>
+
+  <template th:fragment="letter" data-hydro-2027-template th:with="opening='新的一页，光先落笔。'">
+    <dialog
+      class="hydro-2027"
+      id="hydro-2027-letter"
+      aria-labelledby="hydro-2027-title"
+      aria-describedby="hydro-2027-intro"
+    >
+      <div class="hydro-2027__paper" data-lenis-prevent>
+        <div class="hydro-2027__masthead">
+          <span class="hydro-2027__caption" lang="en">Hydro-Minim / New Year Special</span>
+          <form method="dialog">
+            <button class="hydro-2027__close" type="submit" aria-label="关闭新年信笺" autofocus>
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </div>
+
+        <div class="hydro-2027__hero">
+          <th:block th:replace="~{modules/new-year-2027 :: dawn}" />
+          <h2 class="hydro-2027__year" id="hydro-2027-title" aria-label="2027，新年第一束光">2027</h2>
+          <p class="hydro-2027__subtitle" lang="en">A New Beginning.</p>
+          <div class="hydro-2027__intro" id="hydro-2027-intro">
+            <p class="hydro-2027__lead" th:text="${opening}"></p>
+            <p>愿你有空看云，有人等你吃饭，</p>
+            <p>还有好多想写下来的瞬间。</p>
+          </div>
+        </div>
+
+        <section class="hydro-2027__section" aria-labelledby="hydro-2027-greeting-title">
+          <h3 class="hydro-2027__caption" id="hydro-2027-greeting-title" lang="en">A little wish for you</h3>
+          <div aria-live="polite" aria-atomic="true">
+            <blockquote class="hydro-2027__greeting" data-greeting hidden></blockquote>
+          </div>
+          <div class="hydro-2027__actions">
+            <button class="hydro-2027__button" data-draw type="button">抽取我的 2027 寄语</button>
+            <button class="hydro-2027__text-button" data-copy="greeting" type="button" hidden>复制寄语</button>
+          </div>
+        </section>
+
+        <form class="hydro-2027__section" data-wish-form novalidate>
+          <h3><label for="hydro-2027-wish">写下一句新年愿望</label></h3>
+          <p class="hydro-2027__caption" lang="en">A little wish for your 2027.</p>
+          <p class="hydro-2027__hint" id="hydro-2027-hint">从一件小事写起，比如去看一次日出。</p>
+          <textarea
+            id="hydro-2027-wish"
+            rows="3"
+            placeholder="今年，我想……"
+            aria-describedby="hydro-2027-hint hydro-2027-count hydro-2027-error"
+            required
+          ></textarea>
+          <div class="hydro-2027__field-meta">
+            <p id="hydro-2027-error" role="alert"></p>
+            <span id="hydro-2027-count" data-count>剩余 80 字</span>
+          </div>
+          <label class="hydro-2027__remember" data-remember-label>
+            <input type="checkbox" data-remember /> 在当前浏览器保存愿望
+          </label>
+          <p class="hydro-2027__hint" data-privacy>你的愿望仅保存在当前浏览器，不会上传到服务器。</p>
+          <div class="hydro-2027__actions">
+            <button class="hydro-2027__button hydro-2027__button--primary" type="submit">生成我的新年纪念卡</button>
+            <button class="hydro-2027__text-button" data-clear type="button" hidden>清空愿望</button>
+          </div>
+        </form>
+
+        <section class="hydro-2027__section" data-result aria-labelledby="hydro-2027-result-title" hidden>
+          <h3 id="hydro-2027-result-title" tabindex="-1">你的 2027 纪念卡</h3>
+          <div class="hydro-2027__card" data-card>
+            <div class="hydro-2027__card-brand hydro-2027__caption" lang="en">
+              <strong>Hydro-Minim</strong><span>New Year Special · 2027</span>
+            </div>
+            <p class="hydro-2027__year" aria-hidden="true">2027</p>
+            <th:block th:replace="~{modules/new-year-2027 :: dawn}" />
+            <p class="hydro-2027__card-theme">
+              <span lang="en">A New Beginning.</span><span data-card-opening th:text="${opening}"></span>
+            </p>
+            <dl>
+              <dt class="hydro-2027__caption" lang="en">My wish for 2027</dt>
+              <dd data-card-wish></dd>
+              <dt class="hydro-2027__caption" lang="en">A little message for you</dt>
+              <dd data-card-greeting></dd>
+            </dl>
+            <div class="hydro-2027__card-signoff" lang="en">
+              <p>May 2027 be a beautiful page.</p>
+              <span class="hydro-2027__caption">Hydro-Minim · 2027</span>
+            </div>
+          </div>
+          <div class="hydro-2027__actions">
+            <button class="hydro-2027__button hydro-2027__button--primary" data-download type="button">下载 PNG</button>
+            <button class="hydro-2027__text-button" data-copy="wish" type="button">复制愿望</button>
+            <button class="hydro-2027__text-button" data-copy="card-greeting" type="button">复制寄语</button>
+            <button class="hydro-2027__text-button" data-edit type="button">编辑愿望</button>
+          </div>
+        </section>
+      </div>
+      <div class="hydro-2027__notices" data-notices></div>
+    </dialog>
+  </template>
+</th:block>

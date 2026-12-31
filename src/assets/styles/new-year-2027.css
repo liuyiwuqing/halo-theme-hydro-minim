@@ -1,0 +1,609 @@
+.hydro-2027-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.42em;
+  min-inline-size: 3.2rem;
+  min-block-size: 2.05rem;
+  border: 1px solid rgb(var(--hydro-ink-rgb) / 25%);
+  border-radius: 0.82rem;
+  padding: 0.2rem 0.65rem;
+  color: var(--hydro-ink);
+  font:
+    700 0.69rem/1 "Space Mono",
+    monospace;
+  background: transparent;
+  cursor: pointer;
+}
+
+.hydro-2027-trigger span {
+  color: #816446;
+}
+
+:root[data-hydro-theme="dark"] .hydro-2027-trigger span {
+  color: #dbb98c;
+}
+
+.hydro-2027-trigger[data-hydro-2027-phase="quiet"] span,
+.hydro-2027-trigger[hidden],
+.hydro-2027 [hidden] {
+  display: none;
+}
+
+.hydro-2027-trigger:hover {
+  border-color: rgb(var(--hydro-ink-rgb) / 50%);
+  background: rgb(var(--hydro-ink-rgb) / 5%);
+}
+
+.hydro-2027-trigger:focus-visible {
+  outline: 2px solid var(--hydro-ink);
+  outline-offset: 3px;
+}
+
+.hydro-2027-open {
+  overflow: hidden;
+}
+
+.hydro-2027 {
+  --hydro-2027-paper: #f7f5ef;
+  --hydro-2027-card-paper: #fffdf8;
+  --hydro-2027-ink: #292e31;
+  --hydro-2027-muted: #535d64;
+  --hydro-2027-rule: #c8c6be;
+  --hydro-2027-control: #8c908e;
+  --hydro-2027-sun: #e8a675;
+  --hydro-2027-light: #ffe0a0;
+  --hydro-2027-amber: #ad7140;
+  --hydro-2027-glow: rgba(223, 179, 106, 0.36);
+  --hydro-2027-horizon: #94836e;
+  --hydro-2027-focus: #315d74;
+  --hydro-2027-error: #8b493c;
+  --hydro-2027-mono: "Space Mono", ui-monospace, monospace;
+  position: fixed;
+  inset: var(--hydro-2027-viewport-top, 0px) 0 auto;
+  inline-size: 100%;
+  block-size: 100vh;
+  block-size: var(--hydro-2027-viewport-height, 100dvh);
+  max-inline-size: none;
+  max-block-size: none;
+  margin: 0;
+  padding: max(0.75rem, env(safe-area-inset-top)) max(0.75rem, env(safe-area-inset-right))
+    max(0.75rem, env(safe-area-inset-bottom)) max(0.75rem, env(safe-area-inset-left));
+  overflow: hidden;
+  border: 0;
+  color: var(--hydro-2027-ink);
+  background: transparent;
+  font:
+    400 1rem/1.65 system-ui,
+    "PingFang SC",
+    "Microsoft YaHei",
+    sans-serif;
+  text-align: start;
+}
+
+:root[data-hydro-theme="dark"] .hydro-2027 {
+  --hydro-2027-paper: #242729;
+  --hydro-2027-card-paper: #292b2d;
+  --hydro-2027-ink: #f0ebe0;
+  --hydro-2027-muted: #bbbebd;
+  --hydro-2027-rule: #525552;
+  --hydro-2027-control: #858985;
+  --hydro-2027-sun: #c47f5b;
+  --hydro-2027-light: #f3c986;
+  --hydro-2027-amber: #ebbc83;
+  --hydro-2027-glow: rgba(212, 152, 92, 0.24);
+  --hydro-2027-horizon: #918574;
+  --hydro-2027-focus: #a8cddb;
+  --hydro-2027-error: #edac9e;
+}
+
+.hydro-2027[open] {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+}
+
+.hydro-2027::backdrop {
+  background: rgb(20 24 26 / 46%);
+  backdrop-filter: blur(4px);
+}
+
+.hydro-2027__paper {
+  inline-size: min(100%, 37.5rem);
+  max-block-size: 100%;
+  padding: clamp(0.875rem, 3.8vw, 2.25rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 0.85rem;
+  border: 1px solid var(--hydro-2027-rule);
+  border-radius: 0.65rem;
+  background: var(--hydro-2027-paper);
+  box-shadow: 0 1.2rem 5rem rgb(0 0 0 / 19%);
+}
+
+.hydro-2027__masthead,
+.hydro-2027__field-meta,
+.hydro-2027__card-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.hydro-2027__masthead .hydro-2027__caption {
+  text-wrap: balance;
+}
+
+.hydro-2027__caption {
+  color: var(--hydro-2027-muted);
+  font: 700 0.68rem/1.5 var(--hydro-2027-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.hydro-2027__close,
+.hydro-2027__button,
+.hydro-2027__text-button {
+  min-block-size: 2.75rem;
+  border-radius: 0.35rem;
+  padding: 0.45rem 0.8rem;
+  color: inherit;
+  font-size: 0.875rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.hydro-2027__close,
+.hydro-2027__button {
+  border: 1px solid var(--hydro-2027-control);
+  background: var(--hydro-2027-card-paper);
+}
+
+.hydro-2027__close {
+  inline-size: 2.75rem;
+  padding: 0;
+  font: 400 1.5rem/1 var(--hydro-2027-mono);
+}
+
+.hydro-2027__button--primary {
+  border-color: var(--hydro-2027-ink);
+  background: var(--hydro-2027-ink);
+  color: var(--hydro-2027-paper);
+}
+
+.hydro-2027__text-button {
+  background: transparent;
+  color: var(--hydro-2027-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.hydro-2027 :is(button, textarea, input, [tabindex]):focus-visible {
+  outline: 2px solid var(--hydro-2027-focus);
+  outline-offset: 2px;
+}
+
+.hydro-2027__button[aria-busy="true"] {
+  opacity: 0.72;
+  cursor: progress;
+}
+
+@media (hover: hover) {
+  .hydro-2027__button:hover,
+  .hydro-2027__close:hover {
+    box-shadow: inset 0 0 0 1px currentColor;
+  }
+
+  .hydro-2027__text-button:hover {
+    color: var(--hydro-2027-ink);
+  }
+}
+
+.hydro-2027__hero {
+  text-align: center;
+  padding-block: 0.3rem 0.45rem;
+}
+
+/* Match the SVG viewBox. The sky clips the rising disc at y=100. */
+.hydro-2027__dawn {
+  position: relative;
+  inline-size: min(100%, 25rem);
+  aspect-ratio: 400 / 132;
+  margin-inline: auto;
+  color: var(--hydro-2027-horizon);
+}
+
+.hydro-2027__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 4;
+  overflow: hidden;
+}
+
+.hydro-2027__sky::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 48% 100% at 50% 100%, var(--hydro-2027-glow), transparent);
+  transform-origin: bottom;
+}
+
+.hydro-2027__sun {
+  position: absolute;
+  inset: 40% 40.5% auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: linear-gradient(var(--hydro-2027-sun), var(--hydro-2027-light) 79%);
+  box-shadow: 0 0 1.5rem var(--hydro-2027-glow);
+}
+
+.hydro-2027__dawn svg {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+}
+
+.hydro-2027__dawn :where(path) {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.hydro-2027__rays,
+.hydro-2027__glint,
+.hydro-2027__water {
+  color: var(--hydro-2027-amber);
+}
+
+.hydro-2027__rays {
+  opacity: 0.55;
+  transform-origin: bottom center;
+}
+
+.hydro-2027__birds {
+  color: var(--hydro-2027-muted);
+  stroke-width: 1.45;
+}
+
+.hydro-2027__shore {
+  opacity: 0.7;
+}
+
+.hydro-2027__water {
+  stroke-width: 1.5;
+  opacity: 0.75;
+}
+
+.hydro-2027__year {
+  margin: 0.2rem 0 0;
+  font: 700 clamp(3.8rem, 13vw, 6.1rem)/0.98 var(--hydro-2027-mono);
+  letter-spacing: -0.095em;
+  text-indent: -0.095em;
+}
+
+.hydro-2027__subtitle {
+  margin-block: 0.6rem 1rem;
+  font: 700 clamp(0.95rem, 3vw, 1.3rem)/1.4 var(--hydro-2027-mono);
+}
+
+.hydro-2027__intro {
+  color: var(--hydro-2027-muted);
+  font-size: clamp(0.88rem, 3.8vw, 0.96rem);
+  letter-spacing: 0.045em;
+  line-height: 1.85;
+  text-wrap: balance;
+}
+
+.hydro-2027__lead {
+  margin-block-end: 0.4rem;
+  color: var(--hydro-2027-ink);
+  font-size: clamp(1.2rem, 5vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-indent: 0.5em;
+}
+
+.hydro-2027__section {
+  margin-block-start: 1.4rem;
+  padding-block-start: 1.1rem;
+  border-block-start: 1px solid var(--hydro-2027-rule);
+}
+
+.hydro-2027__section h3:not(.hydro-2027__caption) {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.hydro-2027__section .hydro-2027__hint {
+  margin-block-start: 0.35rem;
+  color: var(--hydro-2027-muted);
+  font-size: 0.8rem;
+}
+
+.hydro-2027__greeting {
+  margin-block: 0.65rem 0;
+  border-inline-start: 2px solid var(--hydro-2027-horizon);
+  padding: 0.45rem 0.85rem;
+  background: var(--hydro-2027-card-paper);
+  overflow-wrap: anywhere;
+}
+
+.hydro-2027__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  margin-block-start: 0.75rem;
+}
+
+.hydro-2027 textarea:not(.hydro-2027__clipboard) {
+  display: block;
+  inline-size: 100%;
+  min-inline-size: 0;
+  min-block-size: 5rem;
+  margin-block-start: 0.75rem;
+  border: 1px solid var(--hydro-2027-control);
+  border-radius: 0.35rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--hydro-2027-card-paper);
+  font-size: 1rem;
+  resize: vertical;
+}
+
+.hydro-2027 textarea::placeholder {
+  color: var(--hydro-2027-muted);
+}
+
+.hydro-2027__field-meta {
+  align-items: start;
+  margin-block-start: 0.35rem;
+  font-size: 0.75rem;
+  color: var(--hydro-2027-muted);
+}
+
+.hydro-2027__field-meta span {
+  white-space: nowrap;
+}
+
+#hydro-2027-error {
+  color: var(--hydro-2027-error);
+}
+
+.hydro-2027__remember {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-block-size: 2.75rem;
+  color: var(--hydro-2027-ink);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.hydro-2027__remember input {
+  accent-color: var(--hydro-2027-focus);
+}
+
+.hydro-2027__card {
+  box-sizing: border-box;
+  container-type: inline-size;
+  display: grid;
+  align-content: space-between;
+  gap: 0.65rem;
+  inline-size: min(100%, 26rem);
+  aspect-ratio: 4 / 5;
+  margin: 0.85rem auto 0;
+  padding: clamp(0.85rem, 4vw, 1.5rem);
+  border: 1px solid var(--hydro-2027-rule);
+  border-radius: 0.25rem;
+  background:
+    radial-gradient(circle, rgb(var(--hydro-ink-rgb) / 7%) 0.45px, transparent 0.7px) 0 0 / 7px 7px,
+    linear-gradient(135deg, var(--hydro-2027-card-paper), var(--hydro-2027-paper));
+}
+
+.hydro-2027__card-brand {
+  flex-wrap: wrap;
+  gap: 0.15rem 0.45rem;
+  padding-block-end: 0.55rem;
+  border-block-end: 1px solid var(--hydro-2027-rule);
+  font-size: clamp(0.57rem, 2.7cqi, 0.68rem);
+}
+
+.hydro-2027__card .hydro-2027__year {
+  margin: 0;
+  font-size: clamp(3rem, 22cqi, 5.4rem);
+  text-align: center;
+}
+
+.hydro-2027__card .hydro-2027__dawn {
+  inline-size: 76%;
+}
+
+.hydro-2027__card-theme,
+.hydro-2027__card-signoff {
+  text-align: center;
+}
+
+.hydro-2027__card-theme span {
+  display: block;
+}
+
+.hydro-2027__card-theme span:first-child {
+  font: 700 clamp(0.89rem, 5cqi, 1.18rem)/1.35 var(--hydro-2027-mono);
+}
+
+.hydro-2027__card-theme span + span,
+.hydro-2027__card dd {
+  font-size: clamp(0.76rem, 3.8cqi, 0.95rem);
+}
+
+.hydro-2027__card dd {
+  margin: 0.15rem 0 0;
+  line-break: strict;
+  overflow-wrap: anywhere;
+}
+
+.hydro-2027__card dd + dt {
+  margin-block-start: 0.56rem;
+}
+
+.hydro-2027__card-signoff {
+  border-block-start: 1px solid var(--hydro-2027-rule);
+  padding-block-start: 0.55rem;
+  color: var(--hydro-2027-muted);
+  font: 400 clamp(0.59rem, 3cqi, 0.73rem)/1.65 var(--hydro-2027-mono);
+}
+
+.hydro-2027__notices {
+  position: absolute;
+  inset: auto 1.1rem max(1.1rem, env(safe-area-inset-bottom));
+  display: grid;
+  justify-items: center;
+  pointer-events: none;
+}
+
+.hydro-2027__notices .hydro-notice {
+  inline-size: min(100%, 24rem);
+  pointer-events: none;
+}
+
+.hydro-2027__clipboard {
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 1px;
+  block-size: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (pointer: coarse) {
+  .hydro-2027-trigger {
+    min-block-size: 2.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-hydro-motion="off"]) .hydro-2027-trigger[data-hydro-2027-phase="celebration"] span {
+    animation: hydro-2027-gleam 1.15s ease-out both;
+  }
+
+  html:not([data-hydro-motion="off"]) .hydro-2027[open]::backdrop {
+    animation: hydro-2027-fade 240ms ease-out both;
+  }
+
+  html:not([data-hydro-motion="off"]) .hydro-2027[open] .hydro-2027__paper {
+    animation: hydro-2027-arrive 450ms ease-out both;
+  }
+
+  html:not([data-hydro-motion="off"]) .hydro-2027[open] .hydro-2027__hero {
+    & .hydro-2027__sky::before {
+      animation: hydro-2027-light 1050ms 80ms ease-out backwards;
+    }
+
+    & .hydro-2027__sun {
+      animation: hydro-2027-sunrise 1050ms 130ms cubic-bezier(0.32, 0.04, 0.13, 1) backwards;
+    }
+
+    & .hydro-2027__rays {
+      animation: hydro-2027-light 810ms 350ms ease-out backwards;
+    }
+
+    & .hydro-2027__water {
+      animation: hydro-2027-reflect 890ms 390ms ease-out backwards;
+    }
+
+    & .hydro-2027__birds {
+      animation: hydro-2027-flight 980ms 430ms ease-out backwards;
+    }
+
+    & .hydro-2027__glint {
+      animation: hydro-2027-spark 650ms 650ms ease-out backwards;
+    }
+
+    & .hydro-2027__year {
+      animation: hydro-2027-fade 440ms 370ms ease-out backwards;
+    }
+
+    & .hydro-2027__subtitle {
+      animation: hydro-2027-fade 400ms 480ms ease-out backwards;
+    }
+
+    & .hydro-2027__intro p {
+      animation: hydro-2027-arrive 440ms 660ms ease-out backwards;
+    }
+
+    & .hydro-2027__intro p:nth-child(2) {
+      animation-delay: 820ms;
+    }
+
+    & .hydro-2027__intro p:last-child {
+      animation-delay: 980ms;
+    }
+  }
+}
+
+@keyframes hydro-2027-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hydro-2027-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(0.65rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hydro-2027-sunrise {
+  from {
+    transform: translateY(90%);
+  }
+}
+
+@keyframes hydro-2027-light {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+
+@keyframes hydro-2027-reflect {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scaleX(0.15);
+  }
+}
+
+@keyframes hydro-2027-flight {
+  from {
+    opacity: 0;
+    transform: translate(-18px, 9px);
+  }
+}
+
+@keyframes hydro-2027-spark {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  55% {
+    transform: scale(1.2);
+  }
+}
+
+@keyframes hydro-2027-gleam {
+  0%,
+  100% {
+    opacity: 1;
+    text-shadow: none;
+  }
+  45% {
+    opacity: 0.78;
+    text-shadow: 0 0 0.5rem currentColor;
+  }
+}

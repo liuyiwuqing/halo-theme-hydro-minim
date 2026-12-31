@@ -35,6 +35,12 @@
 - Halo thumbnail ladder means the Halo-generated `s`, `m`, `l`, and `xl` thumbnail sizes used by theme templates for responsive image candidates. It is the preferred source of smaller image variants before introducing external CDN or proxy infrastructure.
 - Gallery failure shell means a photo card remains visible when its image cannot load. The photo content still exists; only the bitmap is temporarily unavailable.
 
+## Hydro 2027 · A New Beginning
+
+- 新年第一束光是 **2027 年度限定**体验。入口复用 Footer 署名区，由访客主动打开。浏览器本地日期在 2027 年 1 月 1–7 日启用短光效，1 月 8 日到 12 月 31 日显示纪念入口，其余日期隐藏。
+- 信笺里的寄语可重抽且不会连续重复。访客可直接输入愿望使用默认寄语。愿望以纯文本处理，最多 80 个可见字符。纪念卡可复制愿望和寄语，并导出为 1200 × 1500 PNG。
+- 勾选保存后写入 `localStorage` 的 `hydro-2027-new-year-wish`，记录 `version: 1`、`wish`、`greeting` 和 `savedAt`。清空时删除该 Key。不可用的存储或无效记录不影响浏览器中的互动，开发日期预览跳过存储。
+
 ## Current Decisions
 
 - The tags page background is implemented as an abstract minimal SVG layer in the page template so it can scale without extra static assets and inherit CSS color tokens.

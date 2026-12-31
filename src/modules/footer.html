@@ -136,6 +136,7 @@
             <span class="hydro-footer__credit-prefix">CMS</span>
             <strong>Halo</strong>
           </a>
+          <th:block th:replace="~{modules/new-year-2027 :: trigger}" />
         </div>
       </div>
       <div th:if="${footerHasLegal}" class="hydro-footer__legal" aria-label="备案信息">
@@ -162,4 +163,5 @@
       </div>
     </div>
   </div>
+  <th:block th:replace="~{modules/new-year-2027 :: letter}" />
 </footer>
