@@ -51,7 +51,9 @@
   --hydro-2027-muted: #535d64;
   --hydro-2027-rule: #c8c6be;
   --hydro-2027-control: #8c908e;
-  --hydro-2027-sun: #e4be85;
+  --hydro-2027-sun: #e8a675;
+  --hydro-2027-light: #ffe0a0;
+  --hydro-2027-amber: #ad7140;
   --hydro-2027-glow: rgba(223, 179, 106, 0.36);
   --hydro-2027-horizon: #94836e;
   --hydro-2027-focus: #315d74;
@@ -86,7 +88,9 @@
   --hydro-2027-muted: #bbbebd;
   --hydro-2027-rule: #525552;
   --hydro-2027-control: #858985;
-  --hydro-2027-sun: #b7895d;
+  --hydro-2027-sun: #c47f5b;
+  --hydro-2027-light: #f3c986;
+  --hydro-2027-amber: #ebbc83;
   --hydro-2027-glow: rgba(212, 152, 92, 0.24);
   --hydro-2027-horizon: #918574;
   --hydro-2027-focus: #a8cddb;
@@ -124,6 +128,10 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.hydro-2027__masthead .hydro-2027__caption {
+  text-wrap: balance;
 }
 
 .hydro-2027__caption {
@@ -196,36 +204,77 @@
   padding-block: 0.3rem 0.45rem;
 }
 
+/* Match the SVG viewBox. The sky clips the rising disc at y=100. */
 .hydro-2027__dawn {
   position: relative;
-  inline-size: min(100%, 28rem);
-  block-size: clamp(5.4rem, 17vw, 7rem);
+  inline-size: min(100%, 25rem);
+  aspect-ratio: 400 / 132;
   margin-inline: auto;
+  color: var(--hydro-2027-horizon);
+}
+
+.hydro-2027__sky {
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 4;
   overflow: hidden;
-  background: radial-gradient(ellipse at 50% 93%, var(--hydro-2027-glow), transparent 62%);
 }
 
-.hydro-2027__dawn::after {
-  position: absolute;
-  inset: auto 0 0;
-  block-size: 1px;
-  background: linear-gradient(90deg, transparent, var(--hydro-2027-horizon), transparent);
+.hydro-2027__sky::before {
   content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 48% 100% at 50% 100%, var(--hydro-2027-glow), transparent);
+  transform-origin: bottom;
 }
 
-.hydro-2027__dawn > span {
+.hydro-2027__sun {
   position: absolute;
-  inset: auto 0 -0.65rem;
-  inline-size: clamp(4rem, 13vw, 5.2rem);
+  inset: 40% 40.5% auto;
   aspect-ratio: 1;
-  margin-inline: auto;
   border-radius: 50%;
-  background: var(--hydro-2027-sun);
-  box-shadow: 0 0 2.8rem var(--hydro-2027-glow);
+  background: linear-gradient(var(--hydro-2027-sun), var(--hydro-2027-light) 79%);
+  box-shadow: 0 0 1.5rem var(--hydro-2027-glow);
+}
+
+.hydro-2027__dawn svg {
+  position: relative;
+  display: block;
+  inline-size: 100%;
+}
+
+.hydro-2027__dawn :where(path) {
+  transform-origin: center;
+  transform-box: fill-box;
+}
+
+.hydro-2027__rays,
+.hydro-2027__glint,
+.hydro-2027__water {
+  color: var(--hydro-2027-amber);
+}
+
+.hydro-2027__rays {
+  opacity: 0.55;
+  transform-origin: bottom center;
+}
+
+.hydro-2027__birds {
+  color: var(--hydro-2027-muted);
+  stroke-width: 1.45;
+}
+
+.hydro-2027__shore {
+  opacity: 0.7;
+}
+
+.hydro-2027__water {
+  stroke-width: 1.5;
+  opacity: 0.75;
 }
 
 .hydro-2027__year {
-  margin: 0.65rem 0 0;
+  margin: 0.2rem 0 0;
   font: 700 clamp(3.8rem, 13vw, 6.1rem)/0.98 var(--hydro-2027-mono);
   letter-spacing: -0.095em;
   text-indent: -0.095em;
@@ -238,14 +287,19 @@
 
 .hydro-2027__intro {
   color: var(--hydro-2027-muted);
-  font-size: 0.88rem;
+  font-size: clamp(0.88rem, 3.8vw, 0.96rem);
+  letter-spacing: 0.045em;
+  line-height: 1.85;
+  text-wrap: balance;
 }
 
 .hydro-2027__lead {
   margin-block-end: 0.4rem;
   color: var(--hydro-2027-ink);
-  font-size: 1.15rem;
-  font-weight: 700;
+  font-size: clamp(1.2rem, 5vw, 1.45rem);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-indent: 0.5em;
 }
 
 .hydro-2027__section {
@@ -359,11 +413,7 @@
 }
 
 .hydro-2027__card .hydro-2027__dawn {
-  block-size: clamp(2.8rem, 19cqi, 4.4rem);
-}
-
-.hydro-2027__card .hydro-2027__dawn > span {
-  inline-size: clamp(2.6rem, 16cqi, 3.55rem);
+  inline-size: 76%;
 }
 
 .hydro-2027__card-theme,
@@ -442,20 +492,50 @@
     animation: hydro-2027-arrive 450ms ease-out both;
   }
 
-  html:not([data-hydro-motion="off"]) .hydro-2027[open] .hydro-2027__hero .hydro-2027__dawn > span {
-    animation: hydro-2027-rise 920ms 100ms cubic-bezier(0.2, 0.7, 0.32, 1) both;
-  }
+  html:not([data-hydro-motion="off"]) .hydro-2027[open] .hydro-2027__hero {
+    & .hydro-2027__sky::before {
+      animation: hydro-2027-light 1050ms 80ms ease-out backwards;
+    }
 
-  html:not([data-hydro-motion="off"]) .hydro-2027[open] .hydro-2027__hero .hydro-2027__year {
-    animation: hydro-2027-fade 440ms 300ms ease-out both;
-  }
+    & .hydro-2027__sun {
+      animation: hydro-2027-sunrise 1050ms 130ms cubic-bezier(0.32, 0.04, 0.13, 1) backwards;
+    }
 
-  html:not([data-hydro-motion="off"]) .hydro-2027[open] .hydro-2027__subtitle {
-    animation: hydro-2027-fade 400ms 420ms ease-out both;
-  }
+    & .hydro-2027__rays {
+      animation: hydro-2027-light 810ms 350ms ease-out backwards;
+    }
 
-  html:not([data-hydro-motion="off"]) .hydro-2027[open] .hydro-2027__intro {
-    animation: hydro-2027-fade 420ms 530ms ease-out both;
+    & .hydro-2027__water {
+      animation: hydro-2027-reflect 890ms 390ms ease-out backwards;
+    }
+
+    & .hydro-2027__birds {
+      animation: hydro-2027-flight 980ms 430ms ease-out backwards;
+    }
+
+    & .hydro-2027__glint {
+      animation: hydro-2027-spark 650ms 650ms ease-out backwards;
+    }
+
+    & .hydro-2027__year {
+      animation: hydro-2027-fade 440ms 370ms ease-out backwards;
+    }
+
+    & .hydro-2027__subtitle {
+      animation: hydro-2027-fade 400ms 480ms ease-out backwards;
+    }
+
+    & .hydro-2027__intro p {
+      animation: hydro-2027-arrive 440ms 660ms ease-out backwards;
+    }
+
+    & .hydro-2027__intro p:nth-child(2) {
+      animation-delay: 820ms;
+    }
+
+    & .hydro-2027__intro p:last-child {
+      animation-delay: 980ms;
+    }
   }
 }
 
@@ -479,12 +559,40 @@
   }
 }
 
-@keyframes hydro-2027-rise {
+@keyframes hydro-2027-sunrise {
   from {
-    transform: translateY(108%);
+    transform: translateY(90%);
   }
-  to {
-    transform: none;
+}
+
+@keyframes hydro-2027-light {
+  from {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+}
+
+@keyframes hydro-2027-reflect {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scaleX(0.15);
+  }
+}
+
+@keyframes hydro-2027-flight {
+  from {
+    opacity: 0;
+    transform: translate(-18px, 9px);
+  }
+}
+
+@keyframes hydro-2027-spark {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  55% {
+    transform: scale(1.2);
   }
 }
 

@@ -12,7 +12,24 @@
     2027 <span aria-hidden="true">✦</span>
   </button>
 
-  <template th:fragment="letter" data-hydro-2027-template>
+  <div th:fragment="dawn" class="hydro-2027__dawn" aria-hidden="true">
+    <div class="hydro-2027__sky"><span class="hydro-2027__sun"></span></div>
+    <svg viewBox="0 0 400 132" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path
+        class="hydro-2027__rays"
+        d="M121 75l23 1 M134 51l15 6 M149 27l17 17 M173 13l8 19 M200 2v23 M227 13l-8 19 M251 27l-17 17 M266 51l-15 6 M279 75l-23 1"
+      />
+      <path class="hydro-2027__birds" d="M286 40q8 -1 13 5q2 -8 13 -11 M316 55q5 -2 9 2q2 -5 8 -6" />
+      <path class="hydro-2027__glint" d="M93 36q0 7 -6 7q6 0 6 7q0 -7 6 -7q-6 0 -6 -7 M73 62v5 M71 64.5h4" />
+      <path class="hydro-2027__shore" d="M15 100h21 M43 100h314 M364 100h21" />
+      <path
+        class="hydro-2027__water"
+        d="M151 106h16 M174 106h47 M227 106h12 M176 112h14 M196 112h31 M185 118h23 M214 118h5 M195 124h11"
+      />
+    </svg>
+  </div>
+
+  <template th:fragment="letter" data-hydro-2027-template th:with="opening='新的一页，光先落笔。'">
     <dialog
       class="hydro-2027"
       id="hydro-2027-letter"
@@ -30,12 +47,13 @@
         </div>
 
         <div class="hydro-2027__hero">
-          <div class="hydro-2027__dawn" aria-hidden="true"><span></span></div>
+          <th:block th:replace="~{modules/new-year-2027 :: dawn}" />
           <h2 class="hydro-2027__year" id="hydro-2027-title" aria-label="2027，新年第一束光">2027</h2>
           <p class="hydro-2027__subtitle" lang="en">A New Beginning.</p>
           <div class="hydro-2027__intro" id="hydro-2027-intro">
-            <p class="hydro-2027__lead">新的一页，新的光。</p>
-            <p>新的一年，愿你心中有光，笔下有故事。<br />在时间的新页面里，继续记录、探索和热爱。</p>
+            <p class="hydro-2027__lead" th:text="${opening}"></p>
+            <p>愿你有空看云，有人等你吃饭，</p>
+            <p>还有好多想写下来的瞬间。</p>
           </div>
         </div>
 
@@ -53,11 +71,11 @@
         <form class="hydro-2027__section" data-wish-form novalidate>
           <h3><label for="hydro-2027-wish">写下一句新年愿望</label></h3>
           <p class="hydro-2027__caption" lang="en">A little wish for your 2027.</p>
-          <p class="hydro-2027__hint" id="hydro-2027-hint">不用很伟大，一件真正期待的小事就很好。</p>
+          <p class="hydro-2027__hint" id="hydro-2027-hint">从一件小事写起，比如去看一次日出。</p>
           <textarea
             id="hydro-2027-wish"
             rows="3"
-            placeholder="在这里写下你的 2027 ……"
+            placeholder="今年，我想……"
             aria-describedby="hydro-2027-hint hydro-2027-count hydro-2027-error"
             required
           ></textarea>
@@ -82,8 +100,10 @@
               <strong>Hydro-Minim</strong><span>New Year Special · 2027</span>
             </div>
             <p class="hydro-2027__year" aria-hidden="true">2027</p>
-            <div class="hydro-2027__dawn" aria-hidden="true"><span></span></div>
-            <p class="hydro-2027__card-theme"><span lang="en">A New Beginning.</span><span>新的一页，新的光。</span></p>
+            <th:block th:replace="~{modules/new-year-2027 :: dawn}" />
+            <p class="hydro-2027__card-theme">
+              <span lang="en">A New Beginning.</span><span data-card-opening th:text="${opening}"></span>
+            </p>
             <dl>
               <dt class="hydro-2027__caption" lang="en">My wish for 2027</dt>
               <dd data-card-wish></dd>

@@ -45,30 +45,45 @@ function layoutMessages(context: CanvasRenderingContext2D, data: NewYearWish) {
   }
 }
 
-function drawDawn(context: CanvasRenderingContext2D, sun: string, glow: string, line: string) {
-  const x = width / 2;
-  const horizon = 652;
-  const light = context.createRadialGradient(x, 542, 10, x, 542, 220);
-  light.addColorStop(0, glow);
-  light.addColorStop(1, "transparent");
+function drawDawn(context: CanvasRenderingContext2D, card: HTMLElement, color: (name: string) => string) {
+  context.save();
+  // Use the same 400 × 132 coordinate system and strokes as the static card illustration.
+  context.translate(220, 438);
+  context.scale(1.9, 1.9);
   context.save();
   context.beginPath();
-  context.rect(0, 380, width, horizon - 380);
+  context.rect(0, 0, 400, 100);
   context.clip();
-  context.fillStyle = light;
-  context.fillRect(350, 380, 500, horizon - 380);
+
+  context.save();
+  context.translate(200, 100);
+  context.scale(1.92, 1);
+  const glow = context.createRadialGradient(0, 0, 0, 0, 0, 100);
+  glow.addColorStop(0, color("glow"));
+  // Canvas interpolates transparent black into a grey fringe on light paper.
+  glow.addColorStop(1, "rgba(255, 222, 165, 0)");
+  context.fillStyle = glow;
+  context.fillRect(-100, -100, 200, 100);
+  context.restore();
+
+  const sun = context.createLinearGradient(0, 40, 0, 100);
+  sun.addColorStop(0, color("sun"));
+  sun.addColorStop(1, color("light"));
   context.fillStyle = sun;
   context.beginPath();
-  context.arc(x, 580, 91, 0, Math.PI * 2);
+  context.arc(200, 78, 38, 0, Math.PI * 2);
   context.fill();
   context.restore();
 
-  const gradient = context.createLinearGradient(192, 0, 1008, 0);
-  gradient.addColorStop(0, "transparent");
-  gradient.addColorStop(0.5, line);
-  gradient.addColorStop(1, "transparent");
-  context.fillStyle = gradient;
-  context.fillRect(192, horizon, 816, 2);
+  context.lineCap = "round";
+  for (const path of card.querySelectorAll<SVGPathElement>(".hydro-2027__dawn path")) {
+    const style = getComputedStyle(path);
+    context.strokeStyle = style.color;
+    context.lineWidth = Number.parseFloat(style.strokeWidth);
+    context.globalAlpha = Number(style.opacity);
+    context.stroke(new Path2D(path.getAttribute("d") ?? ""));
+  }
+  context.restore();
 }
 
 function renderCard(canvas: HTMLCanvasElement, card: HTMLElement, data: NewYearWish) {
@@ -120,12 +135,12 @@ function renderCard(canvas: HTMLCanvasElement, card: HTMLElement, data: NewYearW
   context.fillStyle = ink;
   context.fillText("2027", width / 2, 413);
 
-  drawDawn(context, color("sun"), color("glow"), color("horizon"));
+  drawDawn(context, card, color);
   context.fillStyle = ink;
   context.font = "700 49px " + monospace;
   context.fillText("A New Beginning.", width / 2, 732);
   context.font = "400 36px " + systemChinese;
-  context.fillText("新的一页，新的光。", width / 2, 790);
+  context.fillText(card.querySelector("[data-card-opening]")?.textContent ?? "", width / 2, 790);
 
   const messages = layoutMessages(context, data);
   const messageX = 130;
